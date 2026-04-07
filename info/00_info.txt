@@ -1,0 +1,39 @@
+[Singleton Design Pattern]
+In Spring Boot, the Singleton Design Pattern is built in by default through bean scope.
+This means you usually do not manually create a classic Java singleton (private constructor + static getInstance()).
+Spring’s IoC container manages it for you.
+
+[Key idea]
+In Spring Boot, every bean annotated with:
+ @Service
+ @Component
+ @Repository
+ @Controller
+is singleton by default.
+That means only one object instance is created per Spring container
+
+
+Important interview point ⭐
+Spring singleton is not exactly GoF singleton
+
+Classic singleton	:	one instance per classloader
+Spring singleton	:	one instance per Spring container + bean id
+one instance per Spring container + bean id
+
+Best practice ⚠️
+Singleton beans should be stateless
+GOOD ✅
+@Service
+public class UserService {
+    public User getUserById(int id) {
+        return repo.findById(id);
+    }
+}
+
+BAD ❌
+@Service
+public class UserService {
+    private String username;
+}
+
+Because multiple users share the same singleton object, mutable fields can cause data overlap and thread issues.
